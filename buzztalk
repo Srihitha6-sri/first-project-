@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PodSphere Blog</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 0; background: white; color: black;}
+    .navbar {display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; border-bottom: 1px solid ;}
+    .navbar .left a {margin-right: 20px; text-decoration: none; color: black; font-weight: 500;}
+    .navbar .right button {margin-left: 10px; padding: 8px 16px; border: none; cursor: pointer; border-radius: 5px; font-weight: bold;}
+    .login-btn {background: white;}
+    .join-btn {background: blue; color: white;}
+    .header {text-align: center; padding: 40px 20px;}
+    .header h2 {color: green; margin-bottom: 10px;}
+    .header p {color: black;}
+    .categories {display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin: 20px 0;}
+    .categories button {background: white; color: black; border: none; padding: 10px 20px; font-weight: bold; border-radius: 8px; cursor: pointer;}
+    .chart-container {width: 70%; max-width: 700px; margin: 40px auto; padding: 20px; border-radius: 15px; box-shadow: 0 2px 8px : white(0,0,0,0.1);}
+    .chart-container h3 {text-align: center; margin-bottom: 20px;}
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="left">
+      <a href="#">Overview</a>
+      <a href="#">Plans</a>
+      <a href="#">Start Podcast</a>
+      <a href="#">PodSphere Blog</a>
+      <a href="#">Ad Network</a>
+      <a href="#">About</a>
+    </div>
+    <div class="right">
+      <button class="login-btn">Log In</button>
+      <button class="join-btn">Join Free</button>
+    </div>
+  </div>
+
+  <div class="header">
+    <h1>Let’s Talk Podcasting</h1>
+    <h2>The PodSphere Blog</h2>
+    <p>Master the art of podcasting with easy guides, expert tips, and FAQs.</p>
+  </div>
+
+  <div class="categories">
+    <button>Basics</button>
+    <button>Analytics</button>
+    <button>Experiments</button>
+    <button>Marketing</button>
+    <button>Tools</button>
+    <button>News</button>
+    <button>Recording</button>
+    <button>Resources</button>
+  </div>
+
+  <div class="chart-container">
+    <h3>10 Days to Your First 100 Downloads</h3>
+    <canvas id="downloadsChart"></canvas>
+  </div>
+
+  <script>
+    const ctx=document.getElementById('downloadsChart').getContext('2d');
+    new Chart(ctx,{type:'bar',data:{labels:['Day 1','Day 5','Day 10'],datasets:[{data:[20,50,100],backgroundColor:['#1E88E5','#1E88E5','#28a745'],borderRadius:8}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:100}}}});
+  </script>
+</body>
+</html>
